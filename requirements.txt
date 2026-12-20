@@ -1,0 +1,14 @@
+sentence-transformers>=3.0
+faiss-cpu
+rank_bm25
+langchain-text-splitters
+streamlit
+pandas
+numpy
+scikit-learn
+tabulate
+python-dotenv
+# LLM provider - install the one you use
+google-genai      # Gemini (default)
+# groq            # Groq
+# openai          # OpenAI
