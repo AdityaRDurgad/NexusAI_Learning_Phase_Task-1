@@ -3,12 +3,7 @@
 A document-based **Retrieval-Augmented Generation (RAG)** system over a 25-document Panama Papers / ICIJ Offshore Leaks corpus.
 It retrieves evidence first, answers **only** from that evidence, cites its sources, shows the passages it used, and **abstains** when the documents do not contain the answer.
 
-**Demo video:** <add link here>
-
-```
-Documents -> cleaning -> chunking -> embeddings -> FAISS + BM25 -> hybrid retrieval (RRF) -> [rerank]
-          -> context expansion -> grounded prompt -> LLM -> citation validation -> answer + evidence
-```
+**Demo video:** <https://drive.google.com/file/d/1WvmTGDdaSDn34_J1s05vbVoy71X6RgGm/view?usp=sharing>
 
 ---
 
