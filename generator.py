@@ -49,7 +49,7 @@ def _gemini(system, user):
     return ""
 
 def _groq(system, user):
-    from groq import Groq
+    from groq import Groq # type: ignore
     r = Groq().chat.completions.create(
         model=config.GROQ_MODEL, temperature=0.0,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])

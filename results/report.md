@@ -1,24 +1,24 @@
 # Evaluation report
 
-Split: **all** (33 questions: 29 answerable, 4 unanswerable). Embedding backend: `sbert`. k=5. Metrics are document-level over answerable questions.
+Split: **all** (33 questions: 29 answerable, 4 unanswerable). Embedding backend: `sbert`. k=8. Metrics are document-level over answerable questions.
 
 ## 1. Chunking (vector retrieval)
 
 | chunking   |   size |   overlap |   chunks |   Hit@k |   Recall@k |   MRR |
 |:-----------|-------:|----------:|---------:|--------:|-----------:|------:|
-| fixed      |    600 |         0 |       50 |   0.966 |      0.816 | 0.816 |
-| recursive  |    300 |        50 |      122 |   0.931 |      0.764 | 0.783 |
-| recursive  |    600 |       100 |       60 |   0.966 |      0.799 | 0.796 |
-| recursive  |    600 |         0 |       60 |   0.966 |      0.799 | 0.796 |
-| recursive  |   1000 |       150 |       34 |   0.966 |      0.805 | 0.822 |
+| fixed      |    600 |         0 |       50 |   1.000 |      0.908 | 0.822 |
+| recursive  |    300 |        50 |      122 |   1.000 |      0.828 | 0.800 |
+| recursive  |    600 |       100 |       60 |   0.966 |      0.891 | 0.796 |
+| recursive  |    600 |         0 |       60 |   0.966 |      0.891 | 0.796 |
+| recursive  |   1000 |       150 |       34 |   1.000 |      0.931 | 0.828 |
 
 ## 2. Embedding model x retrieval strategy
 
 | embedding        | retrieval   |   Hit@k |   Recall@k |   MRR |
 |:-----------------|:------------|--------:|-----------:|------:|
-| all-MiniLM-L6-v2 | vector      |   0.966 |      0.799 | 0.796 |
-| all-MiniLM-L6-v2 | bm25        |   0.966 |      0.874 | 0.891 |
-| all-MiniLM-L6-v2 | hybrid      |   1.000 |      0.891 | 0.842 |
+| all-MiniLM-L6-v2 | vector      |   0.966 |      0.891 | 0.796 |
+| all-MiniLM-L6-v2 | bm25        |   1.000 |      0.943 | 0.897 |
+| all-MiniLM-L6-v2 | hybrid      |   1.000 |      0.943 | 0.842 |
 
 ## 3. Top-k sweep (hybrid)
 
@@ -47,3 +47,17 @@ Mean top score - answerable: **0.710**, unanswerable: **0.591**. Pick the thresh
 |       0.500 |              93.103 |                      0.000 |
 |       0.550 |              82.759 |                     50.000 |
 |       0.600 |              82.759 |                     50.000 |
+
+## 5. End-to-end (gemini)
+
+Overall correct behaviour (answered + cites an expected doc, or abstained on unanswerable): **100.0%**. Full answers in `results/answers.csv` - read them against the reference answers; this automatic check does not verify factual accuracy.
+
+| type           |   correct_behaviour |
+|:---------------|--------------------:|
+| Case study     |             100.000 |
+| Concept        |             100.000 |
+| Cross-document |             100.000 |
+| Direct         |             100.000 |
+| Method         |             100.000 |
+| Numerical      |             100.000 |
+| Unanswerable   |             100.000 |
